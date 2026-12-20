@@ -1,11 +1,21 @@
 import "server-only";
-import { createCipheriv, createDecipheriv, randomBytes } from "crypto";
+import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from "crypto";
 
-/** AES-256-GCM dla refresh tokenów Google (klucz: TOKEN_ENCRYPTION_KEY, 32 bajty base64). */
+/**
+ * AES-256-GCM dla refresh tokenów Google.
+ * Klucz: TOKEN_ENCRYPTION_KEY (32 bajty base64). Gdy go brak, klucz jest wyprowadzany (HKDF-SHA256)
+ * z tajnego klucza serwisowego Supabase, który i tak istnieje wyłącznie po stronie serwera.
+ */
 function key() {
-  const k = Buffer.from(process.env.TOKEN_ENCRYPTION_KEY ?? "", "base64");
-  if (k.length !== 32) throw new Error("TOKEN_ENCRYPTION_KEY musi mieć 32 bajty (base64)");
-  return k;
+  const explicit = process.env.TOKEN_ENCRYPTION_KEY;
+  if (explicit) {
+    const k = Buffer.from(explicit, "base64");
+    if (k.length !== 32) throw new Error("TOKEN_ENCRYPTION_KEY musi mieć 32 bajty (base64)");
+    return k;
+  }
+  const secret = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+  if (!secret) throw new Error("Brak klucza do szyfrowania tokenów");
+  return Buffer.from(hkdfSync("sha256", secret, "mylife-2027", "google-refresh-token", 32));
 }
 
 export function encrypt(plain: string) {

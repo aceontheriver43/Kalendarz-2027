@@ -98,7 +98,7 @@ Vercel → projekt `my-life` → **Settings → Environment Variables** → doda
 | `SUPABASE_SERVICE_ROLE_KEY` | z kroku 3 (tajny) |
 | `GOOGLE_CLIENT_ID` | z kroku 4 |
 | `GOOGLE_CLIENT_SECRET` | z kroku 4 (tajny) |
-| `TOKEN_ENCRYPTION_KEY` | z kroku 5 (tajny) |
+| `TOKEN_ENCRYPTION_KEY` | z kroku 5 (tajny, opcjonalny – bez niego klucz wyprowadzany z klucza serwisowego) |
 
 Następnie **Deployments → ⋯ przy ostatnim → Redeploy**.
 

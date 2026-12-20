@@ -3,12 +3,12 @@ import { NextResponse } from "next/server";
 import { emptySyncState, type SyncState } from "../gsync";
 import type { AppData } from "../types";
 import { accessToken, calendarApi, loadTokens } from "./google";
-import { adminClient, currentUser } from "./supabase";
+import { adminClient, currentUser, serviceKey } from "./supabase";
 
 export const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 export function serverConfigured() {
-  return !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.TOKEN_ENCRYPTION_KEY);
+  return !!(process.env.NEXT_PUBLIC_SUPABASE_URL && serviceKey() && process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 }
 
 export async function loadState(userId: string): Promise<SyncState> {
