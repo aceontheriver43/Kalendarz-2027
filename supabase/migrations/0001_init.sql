@@ -43,5 +43,9 @@ alter table public.google_sync enable row level security;
 drop policy if exists "google_sync: odczyt własnego stanu" on public.google_sync;
 create policy "google_sync: odczyt własnego stanu" on public.google_sync for select using (auth.uid() = user_id);
 
--- 4. Ochrona przed przypadkowym dostępem publicznym.
+-- 4. Uprawnienia API (RLS i tak ogranicza wiersze do właściciela).
+grant select, insert, update, delete on public.user_data to authenticated;
+grant select on public.google_sync to authenticated;
+grant all on public.user_data, public.google_sync, public.google_tokens to service_role;
+revoke all on public.user_data, public.google_sync from anon;
 revoke all on public.google_tokens from anon, authenticated;
