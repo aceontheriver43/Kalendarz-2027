@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 248 249 251;
+  --surface: 255 255 255;
+  --muted: 243 244 246;
+  --border: 229 231 235;
+  --fg: 17 24 39;
+  --subtle: 107 114 128;
+  --accent: 79 70 229;
+  color-scheme: light;
+}
+.dark {
+  --bg: 11 13 18;
+  --surface: 20 23 30;
+  --muted: 30 34 43;
+  --border: 42 47 58;
+  --fg: 236 238 243;
+  --subtle: 148 155 170;
+  --accent: 129 140 248;
+  color-scheme: dark;
+}
+
+html, body { background: rgb(var(--bg)); color: rgb(var(--fg)); }
+body { -webkit-tap-highlight-color: transparent; }
+* { border-color: rgb(var(--border)); }
+
+@layer components {
+  .card { @apply rounded-xl border border-border bg-surface; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-accent text-white hover:opacity-90; }
+  .btn-ghost { @apply btn hover:bg-muted; }
+  .btn-outline { @apply btn border border-border hover:bg-muted; }
+  .btn-danger { @apply btn text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40; }
+  .input { @apply w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent/40; }
+  .label { @apply mb-1 block text-xs font-medium text-subtle; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium; }
+  .h-page { @apply text-xl font-semibold tracking-tight; }
+  .h-section { @apply text-sm font-semibold text-fg; }
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+.animate-in { animation: fadeIn .18s ease-out; }
+
+/* FullCalendar – dopasowanie do motywu */
+.fc { --fc-border-color: rgb(var(--border)); --fc-page-bg-color: rgb(var(--surface)); --fc-neutral-bg-color: rgb(var(--muted));
+  --fc-today-bg-color: rgb(var(--accent) / 0.06); --fc-now-indicator-color: #ef4444; --fc-list-event-hover-bg-color: rgb(var(--muted));
+  font-size: 0.8rem; }
+.fc .fc-toolbar-title { font-size: 1rem; font-weight: 600; }
+.fc .fc-button { background: rgb(var(--surface)); color: rgb(var(--fg)); border: 1px solid rgb(var(--border)); box-shadow: none !important; font-size: .8rem; padding: .3rem .6rem; text-transform: none; }
+.fc .fc-button:hover { background: rgb(var(--muted)); }
+.fc .fc-button-primary:not(:disabled).fc-button-active, .fc .fc-button-primary:not(:disabled):active { background: rgb(var(--accent)); color: white; border-color: rgb(var(--accent)); }
+.fc .fc-event { border-radius: 6px; border-width: 0 0 0 3px; padding: 1px 3px; cursor: pointer; }
+.fc .fc-timegrid-event .fc-event-main { padding: 1px 2px; }
+.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: rgb(var(--fg)); font-weight: 500; }
+.fc .fc-timegrid-slot { height: 2.1em; }
+.fc .ev-cancelled { opacity: .45; text-decoration: line-through; }
+.fc .ev-done { opacity: .8; }
+.fc .ev-verify .fc-event-title::before { content: "! "; font-weight: 700; }
+.fc .fc-multimonth { border: none; }
+.fc-theme-standard .fc-list-day-cushion { background: rgb(var(--muted)); }
+.fc .fc-button:focus { background: rgb(var(--surface)); color: rgb(var(--fg)); }
+.fc .fc-button .fc-icon { color: rgb(var(--fg)); }
