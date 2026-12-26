@@ -4,6 +4,7 @@ import { DateTime } from "luxon";
 import { AlertTriangle, Copy, CopyPlus, ExternalLink, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { TRAINING_TYPE_LABEL } from "@/lib/generators";
+import { paceFrom } from "@/lib/pace";
 import { TZ, localToUtcIso, nowWarsaw, toWarsaw, uid } from "@/lib/time";
 import type { CalEvent, EventStatus, Priority, TrainingType } from "@/lib/types";
 import { useApp, type Scope } from "@/store/useApp";
@@ -49,15 +50,6 @@ function toForm(e: Partial<CalEvent> | undefined): Form {
 }
 
 const num = (s: string) => (s.trim() === "" ? undefined : Number(s.replace(",", ".")));
-
-/** Średnie tempo z dystansu i czasu (min/km). */
-export function paceFrom(km?: number, min?: number) {
-  if (!km || !min) return "";
-  const p = min / km;
-  const m = Math.floor(p);
-  const s = Math.round((p - m) * 60);
-  return `${m}:${String(s === 60 ? 0 : s).padStart(2, "0")}`;
-}
 
 export function EventDialog() {
   const { dialog, close, toast } = useUi();

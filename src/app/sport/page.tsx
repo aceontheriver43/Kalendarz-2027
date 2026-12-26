@@ -2,6 +2,7 @@
 
 import { Plus, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { ActivityImport } from "@/components/ActivityImport";
 import { PlanVsDoneChart } from "@/components/Charts";
 import { STATUS_LABEL } from "@/components/EventDialog";
 import { Card, Empty, Field, PageHeader, Progress, Stat, cx } from "@/components/ui";
@@ -30,7 +31,7 @@ export default function SportPage() {
   return (
     <div className="space-y-5">
       <PageHeader title="Sport i treningi" subtitle={`Cel główny: półmaraton poniżej ${data.trainingPlan.goalHalfTime.replace(/:59$/, ":59")} (sub 1:30)`}
-        actions={<button className="btn-primary" onClick={() => openNew({ categoryId: "trening", title: "Trening", training: { type: "spokojne", plannedKm: 10 } })}><Plus size={16} /> Dodaj trening</button>} />
+        actions={<><ActivityImport /><button className="btn-primary" onClick={() => openNew({ categoryId: "trening", title: "Trening", training: { type: "spokojne", plannedKm: 10 } })}><Plus size={16} /> Dodaj trening</button></>} />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label="Tydzień" value={`${s.wk.done} / ${s.wk.planned} km`} sub={<Progress value={(s.wk.done / Math.max(1, data.trainingPlan.weeklyGoalKm)) * 100} color="#22c55e" className="mt-1" />} />
