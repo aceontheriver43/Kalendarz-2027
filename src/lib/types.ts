@@ -33,6 +33,8 @@ export interface TrainingData {
   avgHr?: number;
   feeling?: number; // 1-5
   fatigue?: number; // 1-5
+  /** Początek biegu z zaimportowanego pliku (ISO UTC) – chroni przed ponownym importem. */
+  importedStart?: string;
 }
 
 export interface MbaData {

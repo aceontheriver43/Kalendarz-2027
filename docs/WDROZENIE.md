@@ -114,6 +114,14 @@ Następnie **Deployments → ⋯ przy ostatnim → Redeploy**.
    - **iPhone (Safari):** Udostępnij → **Do ekranu początkowego**
    - **Android (Chrome):** ⋮ → **Dodaj do ekranu głównego / Zainstaluj aplikację**
 
+## Import treningów z plików
+
+1. Pobierz plik na komputerze:
+   - **Strava:** strona aktywności na strava.com → **⋯** → **Export Original** (aplikacja mobilna Strava nie ma eksportu),
+   - **Garmin Connect** (strona): aktywność → koło zębate → **Export File**. Pliku ZIP nie trzeba rozpakowywać.
+2. W aplikacji: **Sport i treningi → Importuj treningi** → wybierz jeden lub wiele plików.
+3. Sprawdź podgląd → **Zapisz wybrane**. Ponowny import tego samego biegu jest pomijany.
+
 ## Aktualizacja aplikacji
 
 Każda zmiana w repozytorium GitHub (gałąź `main`) automatycznie wdraża nową wersję na Vercel.

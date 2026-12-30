@@ -18,6 +18,7 @@ rodzina, zadania i cele. Działa na komputerze i telefonie (PWA), po polsku, w s
 - **Zadania** (podzadania, priorytety, termin, rezerwacja czasu) i **Cele** (roczne/kwartalne/miesięczne, mierzalne, kamienie milowe).
 - **Dane** – zapis trwały (przeglądarka, a po zalogowaniu chmura Supabase), eksport ICS/CSV, kopia JSON i przywracanie, import ICS, nowy rok i kopiowanie harmonogramów.
 - **Google Calendar** – logowanie Google, dwukierunkowa synchronizacja z kalendarzami „MY LIFE – …”, import (tylko odczyt) z wybranych kalendarzy, podgląd przed pierwszym importem, brak duplikatów, synchronizacja usunięć, rozwiązywanie konfliktów (wygrywa nowsza zmiana, historia), automatyczna synchronizacja.
+- **Import treningów** – pliki FIT, TCX, GPX i ZIP z zegarka lub ze Stravy: podgląd, dopasowanie do planu, bez duplikatów. Pliki są czytane w przeglądarce.
 
 ## Architektura
 
@@ -72,4 +73,4 @@ regeneracja, start + egzamin, zapisy „jutro o 12:00”), statystyki plan/wykon
 
 - Przypomnienia push (Web Push) – obecnie przypomnienia trafiają do Google Calendar.
 - Gmail (opcjonalnie, osobna zgoda `gmail.readonly`) – propozycje wydarzeń z e-maili z akceptacją.
-- Strava/Garmin – import treningów (Strava API wymaga rejestracji aplikacji).
+- Bezpośrednie połączenie ze Stravą (od czerwca 2026 wymaga płatnej subskrypcji Strava).
